@@ -1,6 +1,6 @@
 {
   "appName": {
-    "message": "nightTab",
+    "message": "nightTab Auto Grid",
     "description": "The name of the extension, displayed in the web store."
   },
   "appShortName": {
@@ -950,6 +950,10 @@
   "menuContentLayoutGutter": {
     "message": "Space between Header and Bookmark items",
     "description": "Range for layout gutter."
+  },
+  "menuContentLayoutMaxColumns": {
+    "message": "Max bookmark columns (0 = auto)",
+    "description": "Maximum columns per centered row; 0 lets rows fill available width."
   },
   "menuContentLayoutAlignmentLabel": {
     "message": "Area alignment",
