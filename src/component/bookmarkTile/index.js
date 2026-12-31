@@ -253,6 +253,10 @@ const BookmarkTile = function({
 
     if (isValidString(bookmarkData.link.url) && !preview) {
       this.element.content.link.setAttribute('href', trimString(bookmarkData.link.url));
+      this.element.content.link.setAttribute('title',
+        (bookmarkData.link.display.name.text ? bookmarkData.link.display.name.text + ' — ' : '') +
+        trimString(bookmarkData.link.url)
+      );
     } else {
       this.element.content.link.setAttribute('href', '#');
     }
