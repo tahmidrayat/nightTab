@@ -16,6 +16,7 @@ state.default = {
     width: 80,
     padding: 40,
     gutter: 20,
+    maxColumns: 0,
     breakpoint: 'xs',
     scrollbar: 'auto',
     title: '',
@@ -136,7 +137,8 @@ state.minMax = {
     size: { min: 10, max: 200 },
     width: { min: 10, max: 100 },
     padding: { min: 0, max: 300 },
-    gutter: { min: 0, max: 300 }
+    gutter: { min: 0, max: 300 },
+    maxColumns: { min: 0, max: 8 }
   },
   toolbar: { size: { min: 50, max: 500 } },
   theme: {
