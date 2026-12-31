@@ -1,6 +1,7 @@
 import { state } from '../state';
 import { bookmark } from '../bookmark';
 import { group } from '../group';
+import { autoBackdrop } from '../../utility/autoBackdrop';
 
 const groupAndBookmark = {};
 
@@ -41,10 +42,13 @@ groupAndBookmark.render = () => {
 
   }
 
+  autoBackdrop.update();
+
 };
 
 groupAndBookmark.init = () => {
   groupAndBookmark.render();
+  autoBackdrop.init();
 };
 
 export { groupAndBookmark };

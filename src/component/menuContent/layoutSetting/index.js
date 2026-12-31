@@ -22,6 +22,7 @@ import { node } from '../../../utility/node';
 import { applyCSSVar } from '../../../utility/applyCSSVar';
 import { applyCSSClass } from '../../../utility/applyCSSClass';
 import { applyCSSState } from '../../../utility/applyCSSState';
+import { autoBackdrop } from '../../../utility/autoBackdrop';
 
 const layoutSetting = {};
 
@@ -346,9 +347,29 @@ layoutSetting.gutter = (parent) => {
     }
   });
 
+  layoutSetting.control.maxColumns = new Control_slider({
+    object: state.get.current(),
+    path: 'layout.maxColumns',
+    id: 'layout-max-columns',
+    labelText: message.get('menuContentLayoutMaxColumns'),
+    value: state.get.current().layout.maxColumns || 0,
+    defaultValue: state.get.default().layout.maxColumns,
+    min: state.get.minMax().layout.maxColumns.min,
+    max: state.get.minMax().layout.maxColumns.max,
+    action: () => {
+      document.querySelector('html').style.setProperty(
+        '--layout-max-columns',
+        state.get.current().layout.maxColumns || 99
+      );
+      autoBackdrop.update();
+      data.save();
+    }
+  });
+
   parent.appendChild(
     node('div', [
-      layoutSetting.control.gutter.wrap()
+      layoutSetting.control.gutter.wrap(),
+      layoutSetting.control.maxColumns.wrap()
     ])
   );
 

@@ -278,6 +278,11 @@ layout.init = () => {
     'layout.padding',
     'layout.gutter'
   ]);
+  // 0 = auto (no column cap)
+  document.querySelector('html').style.setProperty(
+    '--layout-max-columns',
+    state.get.current().layout.maxColumns || 99
+  );
   applyCSSClass([
     'layout.alignment',
     'layout.direction',

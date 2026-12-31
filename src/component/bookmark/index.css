@@ -139,22 +139,20 @@
   .is-layout-breakpoint-md.is-bookmark-style-list .bookmark-wide,
   .is-layout-breakpoint-lg.is-bookmark-style-list .bookmark-wide,
   .is-layout-breakpoint-xl.is-bookmark-style-list .bookmark-wide,
-  .is-layout-breakpoint-xxl.is-bookmark-style-list .bookmark-wide {
-    grid-column: span 2;
-  }
-
+  .is-layout-breakpoint-xxl.is-bookmark-style-list .bookmark-wide,
   .is-layout-breakpoint-md.is-bookmark-style-block .bookmark-wide,
   .is-layout-breakpoint-lg.is-bookmark-style-block .bookmark-wide,
   .is-layout-breakpoint-xl.is-bookmark-style-block .bookmark-wide,
   .is-layout-breakpoint-xxl.is-bookmark-style-block .bookmark-wide {
-    grid-column: span 2;
+    flex-basis: calc(var(--group-cell-width) * 2 + var(--layout-space) * var(--layout-gutter));
+    width: calc(var(--group-cell-width) * 2 + var(--layout-space) * var(--layout-gutter));
   }
 
   .is-layout-breakpoint-md .bookmark-tall,
   .is-layout-breakpoint-lg .bookmark-tall,
   .is-layout-breakpoint-xl .bookmark-tall,
   .is-layout-breakpoint-xxl .bookmark-tall {
-    grid-row: span 2;
+    height: calc(var(--group-cell-height) * 2 + var(--layout-space) * var(--layout-gutter));
   }
 }
 
@@ -1126,4 +1124,104 @@
 
 .is-theme-background-type-accent .bookmark-sort-placeholder {
   box-shadow: var(--edge-on-accent);
+}
+
+/* === FORK: auto-fitting bookmark backdrop + on-select accent animations === */
+.is-theme-bookmark-color-by-custom .bookmark-area {
+  position: relative;
+  background-color: transparent !important;
+}
+.is-theme-bookmark-color-by-custom .bookmark-area::before {
+  content: "";
+  position: absolute;
+  width: var(--auto-backdrop-w, 100%);
+  height: var(--auto-backdrop-h, 100%);
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  background-color: hsla(var(--theme-bookmark-color-hsl-h), calc(var(--theme-bookmark-color-hsl-s) * 1%), calc(var(--theme-bookmark-color-hsl-l) * 1%), calc(var(--theme-bookmark-color-opacity) / 100));
+  border-radius: calc(var(--theme-radius) * 0.01em);
+  pointer-events: none;
+  z-index: 0;
+  transition: width 0.22s cubic-bezier(.2,.8,.3,1), height 0.22s cubic-bezier(.2,.8,.3,1);
+}
+.is-theme-bookmark-color-by-custom .bookmark-group {
+  position: relative;
+  z-index: 1;
+}
+
+/* Interaction-only accents (no idle loops) */
+@keyframes nt-accent-pop {
+  0%   { transform: scale(1);    filter: drop-shadow(0 0 0 rgba(255, 255, 255, 0)); }
+  40%  { transform: scale(1.20); filter: drop-shadow(0 0 14px rgb(var(--theme-accent))); }
+  100% { transform: scale(1.07); filter: drop-shadow(0 0 8px rgb(var(--theme-accent))); }
+}
+@keyframes nt-accent-ring {
+  0%   { opacity: 0;   transform: scale(0.88); }
+  55%  { opacity: 1;   transform: scale(1.03); }
+  100% { opacity: 0.7; transform: scale(1); }
+}
+@keyframes nt-sheen {
+  from { transform: translateX(-140%); }
+  to   { transform: translateX(140%); }
+}
+.bookmark:hover .bookmark-display-visual,
+.bookmark:focus-within .bookmark-display-visual,
+.bookmark:active .bookmark-display-visual {
+  animation: nt-accent-pop 0.55s cubic-bezier(.2,.9,.3,1.4) both;
+}
+.bookmark-front::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 35%, rgba(255, 255, 255, 0.12) 50%, transparent 65%);
+  transform: translateX(-140%);
+  pointer-events: none;
+  z-index: 3;
+}
+.bookmark:hover .bookmark-front::before,
+.bookmark:focus-within .bookmark-front::before {
+  animation: nt-sheen 0.65s ease-out both;
+}
+.bookmark-front::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  border: 2px solid rgb(var(--theme-accent));
+  opacity: 0;
+  transform: scale(0.9);
+  pointer-events: none;
+  z-index: 4;
+}
+.bookmark:hover .bookmark-front::after,
+.bookmark:focus-within .bookmark-front::after,
+.bookmark:active .bookmark-front::after {
+  animation: nt-accent-ring 0.55s ease-out both;
+}
+/* Spotlight: gently dim siblings while one tile is hovered or focused */
+.group-body:has(.bookmark:hover) .bookmark:not(:hover),
+.group-body:has(.bookmark:focus-within) .bookmark:not(:focus-within) {
+  opacity: 0.5;
+  transition: opacity 0.18s ease;
+}
+/* Keyboard accessibility + icon-only tooltip clarity */
+.bookmark:focus-visible .bookmark-front {
+  outline: 2px solid rgb(var(--theme-accent));
+  outline-offset: 3px;
+}
+.bookmark-display-visual-letter {
+  max-width: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+::selection { background: rgba(171, 159, 242, 0.45); color: #ffffff; }
+@media (prefers-reduced-motion: reduce) {
+  .is-theme-bookmark-color-by-custom .bookmark-area::before { transition: none; }
+  .bookmark:hover .bookmark-display-visual,
+  .bookmark:focus-within .bookmark-display-visual,
+  .bookmark:active .bookmark-display-visual,
+  .bookmark-front::before,
+  .bookmark-front::after { animation: none !important; }
 }
